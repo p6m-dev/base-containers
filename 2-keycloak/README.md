@@ -8,6 +8,7 @@ floating `26` tag were retired in YP6M-3599 (migration epic YP6M-2897).
 |---|---|---|---|
 | `26.6.4/` | **Official Keycloak distribution** on the ybor hardened `debian:trixie-slim` base | `/opt/keycloak` | New deployments (p6m-keycloak chart >= 0.2.0) |
 | `26.6.4-mysql/` | **Official Keycloak distribution**, MySQL build variant | `/opt/keycloak` | Deployments on a MySQL backend — prd `auth.ashleyfurniture.com` (YP6M-3053) |
+| `26.8.2/`, `26.8.2-mysql/` | Same as the 26.6.4 pair, on Keycloak 26.8.2 | `/opt/keycloak` | Upgrade target (YP6M-4753); 26.6.4 stays until dev and prd have moved |
 
 There is no floating major (`26`) tag: `kc.sh build --db=` bakes one vendor in, so a single
 major tag cannot cover both variants — pin a version tag or a dated one.
