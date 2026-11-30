@@ -350,6 +350,25 @@ jobs:
             builder_image_tag_arg: "" # unused
             image_tag_arg: "" # unused
             variants: "linux/amd64,linux/arm64"
+          # Keycloak 26.8.2 (YP6M-4753): 26.8.0+ needs manage-clients to read a client
+          # secret, which view-clients could do on 26.6.4. The 26.6.4 legs above stay
+          # until dev and prd have both moved off them.
+          - name: keycloak
+            version_tag: "26.8.2"
+            dockerfile: 2-keycloak/26.8.2/Dockerfile
+            context: 2-keycloak/26.8.2
+            version_arg: "26.8.2" # keycloak dist version; DIST_SHA256 in the Dockerfile must match
+            builder_image_tag_arg: "" # unused
+            image_tag_arg: "" # unused
+            variants: "linux/amd64,linux/arm64"
+          - name: keycloak
+            version_tag: "26.8.2-mysql"
+            dockerfile: 2-keycloak/26.8.2-mysql/Dockerfile
+            context: 2-keycloak/26.8.2-mysql
+            version_arg: "26.8.2" # keycloak dist version; DIST_SHA256 in the Dockerfile must match
+            builder_image_tag_arg: "" # unused
+            image_tag_arg: "" # unused
+            variants: "linux/amd64,linux/arm64"
     uses: ./.github/workflows/build-image.yaml
     secrets: inherit
     with:
