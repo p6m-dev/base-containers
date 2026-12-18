@@ -1,21 +1,3 @@
-# ---------------------------------------------------------------------------
-# MySQL build variant of 2-keycloak/26.8.2 (YP6M-3593).
-#
-# Identical to the postgres sibling in every respect except the single
-# `kc.sh build --db=` value below. Same Keycloak tarball, same VERSION, same
-# DIST_SHA256, same four other build flags.
-#
-# Two variants exist because `kc.sh build --db=` takes exactly one vendor:
-# Keycloak cannot produce a multi-vendor optimized image, and under
-# `start --optimized` the KC_DB runtime env var is ignored. Which tag you
-# deploy is therefore a DEPLOYMENT decision driven by the consuming chart's
-# database backend, not a runtime switch. Use this tag for a MySQL backend
-# and the postgres `26.8.2` tag for PostgreSQL. The vendor this image bakes
-# in must match the database the deployment points at.
-#
-# Keep the two Dockerfiles in lockstep: any change to VERSION, DIST_SHA256 or
-# the flag list must be made in both.
-# ---------------------------------------------------------------------------
 ARG REGISTRY_PREFIX=ybor
 
 # ---------------------------------------------------------------------------
@@ -31,10 +13,10 @@ ARG REGISTRY_PREFIX=ybor
 # ---------------------------------------------------------------------------
 FROM ${REGISTRY_PREFIX}/debian:trixie-slim AS build
 
-ARG VERSION=26.8.2
+ARG VERSION=26.8.3
 # sha256 of keycloak-${VERSION}.tar.gz from the GitHub release asset digest.
 # Must be updated in lockstep with VERSION.
-ARG DIST_SHA256=dd124787283918bc597628887168333465ee2a811a389e0003569e52be7e487f
+ARG DIST_SHA256=93c1f35fe34d210332c54f16ce7feb6e01b4da456baa5d6700d18125b98e2641
 
 RUN apt-get update && \
     DEBIAN_FRONTEND=noninteractive \
@@ -60,7 +42,7 @@ RUN wget -q -O /tmp/keycloak.tar.gz \
 # Tag set and event filter stay runtime options (KC_EVENT_METRICS_USER_TAGS,
 # default `realm`; KC_EVENT_METRICS_USER_EVENTS).
 RUN /opt/keycloak/bin/kc.sh build \
-      --db=mysql \
+      --db=postgres \
       --health-enabled=true \
       --metrics-enabled=true \
       --event-metrics-user-enabled=true \
